@@ -1,0 +1,10 @@
+{
+  "name": "backend-asik1",
+  "version": "1.0.0",
+  "description": "Assignment 1: Node.js server with built-in http, fs and path modules",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC"
+}
