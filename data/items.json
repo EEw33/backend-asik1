@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Laptop Pro 15", "description": "Electronics item for catalog demo" },
+  { "id": 2, "name": "Wireless Mouse", "description": "Bluetooth mouse" },
+  { "id": 3, "name": "Mechanical Keyboard", "description": "Compact wired keyboard" }
+]

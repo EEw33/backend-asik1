@@ -18,33 +18,40 @@
   </header>
 
   <main class="container">
-    <section>
+    <section class="hero">
       <h1>About the Project</h1>
       <p>
-        TechStore is a web application for browsing and ordering electronics. 
-        For Assignment 1, the server runs on pure Node.js using only the built-in 
-        <code>http</code>, <code>fs</code>, and <code>path</code> modules without Express.
+        TechStore is a web application for browsing electronics and managing orders.
+        It started in Assignment 1 as a pure Node.js server using built-in
+        <code>http</code>, <code>fs</code>, and <code>path</code> modules, and is now
+        extended with Express for middleware logging, static file serving, contact form
+        validation with JSON persistence, search and item routes, and a custom 404 handler.
       </p>
     </section>
 
     <section>
       <h2>Our Team</h2>
       <p>
-        We are second-year Computer Science students from group IT-2513 at Astana IT University. 
-        We split the first stage into three parts:
+        We are second-year Computer Science students from group IT-2513 at Astana IT University.
       </p>
       <div class="grid">
         <div class="card">
-          <h3>Server Logic</h3>
-          <p>Arlan set up request routing, status codes (200, 404, 405, 500), and console logging.</p>
+          <h3>Isatay Makhambetuly</h3>
+          <p><strong>Assignment 1:</strong> HTML views, consistent navigation menu, and stylesheet links.</p>
+          <p><strong>Current (Student 1):</strong> Express app setup, <code>middleware/logger.js</code>, static assets, Home and 404 views.</p>
+          <p><a href="https://github.com/SaitamaIsCoding">GitHub: SaitamaIsCoding</a></p>
         </div>
         <div class="card">
-          <h3>HTML Views</h3>
-          <p>Isatay created the page templates, consistent navigation menu, and stylesheet links.</p>
+          <h3>Arlan Narushev</h3>
+          <p><strong>Assignment 1:</strong> Pure Node.js HTTP server routing, status codes (200, 404, 405, 500), and logging.</p>
+          <p><strong>Current (Student 2):</strong> Contact form, server-side validation, and saving to <code>data/messages.json</code>.</p>
+          <p><a href="https://github.com/EEw33">GitHub: EEw33</a></p>
         </div>
         <div class="card">
-          <h3>Styles and QA</h3>
-          <p>Emir handles the shared CSS layout, Postman route checks, and the project README.</p>
+          <h3>Emir Bakizhanov</h3>
+          <p><strong>Assignment 1:</strong> Shared CSS in <code>public/style.css</code>, Postman verification, README, and packaging.</p>
+          <p><strong>Current (Student 3):</strong> Search, Item, About page, documentation, Postman checks, and <code>.zip</code> packaging.</p>
+          <p><a href="https://github.com/emirbakizhanov-byte">GitHub: emirbakizhanov-byte</a></p>
         </div>
       </div>
     </section>
