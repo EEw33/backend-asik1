@@ -7,27 +7,28 @@
 
 ## Project Description
 Web application for browsing electronics and managing orders, built with Node.js and Express, including middleware logging, static assets, contact form validation with JSON persistence, search/item routes, an About page, and Postman verification. This assignment extends the foundation of the project while preserving its file-based architecture and modules: Express app setup (app.js) handles middleware, routes, status codes, and the final 404 handler; fs reads/writes HTML views, stylesheets, and persisted messages (data/messages.json); path safely resolves cross-platform file paths using path.join(__dirname, ...).
-
-## Project Structure, Routes & Getting Started
+```text
 .
+├── app.js                     # Main Express entry point
+├── server.js                  # Legacy Assignment 1 native Node.js server (reference)
+├── package.json
+├── README.md
 ├── controllers/
-│   ├── contactController.js       # Handles GET /contact, POST /contact (validation + JSON save)
-│   └── pagesController.js         # Handles GET /, GET /about, GET /search, GET /item/:id, 404
+│   ├── contactController.js   # Contact form validation & JSON persistence
+│   └── pagesController.js     # Home, About, Search, Item, and 404 handlers
 ├── data/
-│   └── messages.json              # Persisted contact messages (handles empty/missing file)
+│   ├── items.json             # Product catalog data for /search and /item/:id
+│   └── messages.json          # Stored contact form submissions
 ├── middleware/
-│   └── logger.js                  # Logs HTTP method + URL
+│   └── logger.js              # Request logging middleware
 ├── public/
-│   └── style.css                  # Shared stylesheet for all pages
+│   └── style.css              # Shared stylesheet
 ├── routes/
-│   ├── contact.js                 # GET /contact, POST /contact
-│   └── pages.js                   # GET /, GET /about, GET /search (?q= -> 400), GET /item/:id
-├── views/
-│   ├── 404.html                   # Custom Not Found page (final app.use())
-│   ├── about.html                 # Project and team overview page
-│   ├── contact.html               # Contact form page (name, email, message, submit)
-│   └── index.html                 # Home page
-├── app.js                         # Express setup (npm install && npm start / node app.js -> http://localhost:3000)
-├── package.json                   # Project metadata and start script
-├── README.md                      # Project documentation
-└── server.js                      # Legacy / reference Node.js HTTP server
+│   ├── contact.js             # Contact routes
+│   └── pages.js               # Page, search, and item routes
+└── views/
+    ├── 404.html
+    ├── about.html
+    ├── contact.html
+    └── index.html
+```
