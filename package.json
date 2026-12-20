@@ -1,10 +1,13 @@
 {
-  "name": "backend-asik1",
+  "name": "backend-asik2",
   "version": "1.0.0",
-  "description": "Assignment 1: Node.js server with built-in http, fs and path modules",
-  "main": "server.js",
+  "description": "Assignment 2: Web application with Express",
+  "main": "app.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node app.js"
   },
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
 }
