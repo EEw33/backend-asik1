@@ -12,3 +12,8 @@ CREATE TABLE IF NOT EXISTS products (
   stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+INSERT INTO categories (name, description) VALUES
+  ('Laptops', 'Notebooks and ultrabooks'),
+  ('Accessories', 'Mice, keyboards and more')
+ON CONFLICT (name) DO NOTHING;
