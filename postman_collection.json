@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "TechStore API (Assignment 3)",
-    "description": "Run the folders from top to bottom: Items (CRUD) saves itemId for the next requests. The 502 folder needs a second server, see its description.",
+    "description": "Run the folders from top to bottom: Products (CRUD) saves productId for the next requests. The 502 folder needs a second server, see its description.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -18,7 +18,7 @@
       "value": "1"
     },
     {
-      "key": "itemId",
+      "key": "productId",
       "value": "1"
     }
   ],
@@ -35,7 +35,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status is 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Has project name', () => pm.expect(pm.response.json().project).to.eql('TechStore'));"
+                  "pm.test('Has name, team and version', () => pm.expect(pm.response.json()).to.include.keys('name', 'team', 'version'));"
                 ]
               }
             }
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "Items (CRUD)",
+      "name": "Products (CRUD)",
       "item": [
         {
           "name": "Get categories",
@@ -94,7 +94,7 @@
           }
         },
         {
-          "name": "Create item",
+          "name": "Create product",
           "event": [
             {
               "listen": "test",
@@ -102,7 +102,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status is 201', () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set('itemId', pm.response.json().id);",
+                  "pm.collectionVariables.set('productId', pm.response.json().id);",
                   "pm.test('Has category name from JOIN', () => pm.expect(pm.response.json().category_name).to.be.a('string'));"
                 ]
               }
@@ -116,7 +116,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/items",
+            "url": "{{baseUrl}}/api/products",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Postman Laptop\",\n  \"price\": 499.99,\n  \"stock\": 5,\n  \"category_id\": {{categoryId}}\n}",
@@ -129,7 +129,7 @@
           }
         },
         {
-          "name": "Get all items",
+          "name": "Get all products",
           "event": [
             {
               "listen": "test",
@@ -137,7 +137,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status is 200', () => pm.response.to.have.status(200));",
-                  "const ids = pm.response.json().map((item) => item.id);",
+                  "const ids = pm.response.json().map((product) => product.id);",
                   "pm.test('Sorted by id', () => pm.expect(ids).to.eql([...ids].sort((a, b) => a - b)));"
                 ]
               }
@@ -146,11 +146,11 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/items"
+            "url": "{{baseUrl}}/api/products"
           }
         },
         {
-          "name": "Get item by id",
+          "name": "Get product by id",
           "event": [
             {
               "listen": "test",
@@ -165,11 +165,11 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/items/{{itemId}}"
+            "url": "{{baseUrl}}/api/products/{{productId}}"
           }
         },
         {
-          "name": "Update item",
+          "name": "Update product",
           "event": [
             {
               "listen": "test",
@@ -190,7 +190,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/items/{{itemId}}",
+            "url": "{{baseUrl}}/api/products/{{productId}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Postman Laptop v2\",\n  \"price\": 450,\n  \"stock\": 5,\n  \"category_id\": {{categoryId}}\n}",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "name": "Delete item",
+          "name": "Delete product",
           "event": [
             {
               "listen": "test",
@@ -218,11 +218,11 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/items/{{itemId}}"
+            "url": "{{baseUrl}}/api/products/{{productId}}"
           }
         },
         {
-          "name": "Deleted item is gone",
+          "name": "Deleted product is gone",
           "event": [
             {
               "listen": "test",
@@ -238,7 +238,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/items/{{itemId}}"
+            "url": "{{baseUrl}}/api/products/{{productId}}"
           }
         }
       ]
@@ -268,7 +268,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/items",
+            "url": "{{baseUrl}}/api/products",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"price\": 499.99,\n  \"stock\": 5,\n  \"category_id\": {{categoryId}}\n}",
@@ -302,7 +302,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/items",
+            "url": "{{baseUrl}}/api/products",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Postman Laptop\",\n  \"price\": -1,\n  \"stock\": 5,\n  \"category_id\": {{categoryId}}\n}",
@@ -336,7 +336,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/items",
+            "url": "{{baseUrl}}/api/products",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Postman Laptop\",\n  \"price\": 499.99,\n  \"stock\": 5,\n  \"category_id\": 2147483647\n}",
@@ -370,7 +370,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/items",
+            "url": "{{baseUrl}}/api/products",
             "body": {
               "mode": "raw",
               "raw": "{ \"name\": ",
@@ -383,7 +383,7 @@
           }
         },
         {
-          "name": "Get item with invalid id",
+          "name": "Get product with invalid id",
           "event": [
             {
               "listen": "test",
@@ -399,7 +399,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/items/abc"
+            "url": "{{baseUrl}}/api/products/abc"
           }
         },
         {
@@ -424,7 +424,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/items/{{itemId}}",
+            "url": "{{baseUrl}}/api/products/{{productId}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Postman Laptop\",\n  \"stock\": 5,\n  \"category_id\": {{categoryId}}\n}",
@@ -442,7 +442,7 @@
       "name": "Errors 404",
       "item": [
         {
-          "name": "Get missing item",
+          "name": "Get missing product",
           "event": [
             {
               "listen": "test",
@@ -458,11 +458,11 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/items/2147483647"
+            "url": "{{baseUrl}}/api/products/2147483647"
           }
         },
         {
-          "name": "Update missing item",
+          "name": "Update missing product",
           "event": [
             {
               "listen": "test",
@@ -483,7 +483,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/items/2147483647",
+            "url": "{{baseUrl}}/api/products/2147483647",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Postman Laptop\",\n  \"price\": 499.99,\n  \"stock\": 5,\n  \"category_id\": {{categoryId}}\n}",
@@ -496,7 +496,7 @@
           }
         },
         {
-          "name": "Delete missing item",
+          "name": "Delete missing product",
           "event": [
             {
               "listen": "test",
@@ -512,7 +512,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/items/2147483647"
+            "url": "{{baseUrl}}/api/products/2147483647"
           }
         },
         {

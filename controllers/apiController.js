@@ -71,7 +71,7 @@ async function getItem(req, res) {
 
   try {
     const item = await findItem(id);
-    if (!item) return res.status(404).json({ error: 'Item not found' });
+    if (!item) return res.status(404).json({ error: 'Product not found' });
     res.status(200).json(item);
   } catch (err) {
     handleError(res, err);
@@ -105,7 +105,7 @@ async function updateItem(req, res) {
       'UPDATE products SET name = $1, price = $2, stock = $3, category_id = $4 WHERE id = $5',
       [...values, id]
     );
-    if (rowCount === 0) return res.status(404).json({ error: 'Item not found' });
+    if (rowCount === 0) return res.status(404).json({ error: 'Product not found' });
     res.status(200).json(await findItem(id));
   } catch (err) {
     handleError(res, err);
@@ -118,8 +118,8 @@ async function deleteItem(req, res) {
 
   try {
     const { rowCount } = await pool.query('DELETE FROM products WHERE id = $1', [id]);
-    if (rowCount === 0) return res.status(404).json({ error: 'Item not found' });
-    res.status(200).json({ message: 'Item deleted', id });
+    if (rowCount === 0) return res.status(404).json({ error: 'Product not found' });
+    res.status(200).json({ message: 'Product deleted', id });
   } catch (err) {
     handleError(res, err);
   }

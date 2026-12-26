@@ -16,7 +16,9 @@ Requires Node.js 18 or newer and a PostgreSQL database that accepts SSL connecti
    npm install
    ```
 
-2. Copy `.env.example` to `.env` and fill in the values:
+2. Create a PostgreSQL database, for example a new project in Supabase, and copy its connection string.
+
+3. Copy `.env.example` to `.env` and fill in the values:
 
    | Variable | Meaning |
    |---|---|
@@ -26,7 +28,7 @@ Requires Node.js 18 or newer and a PostgreSQL database that accepts SSL connecti
 
    `.env` holds the password, so it is in `.gitignore` and must not be committed.
 
-3. Start the server:
+4. Start the server:
 
    ```bash
    npm start
@@ -59,14 +61,14 @@ Unknown pages return the HTML 404 page.
 
 | Method | Route | Description | Status codes |
 |---|---|---|---|
-| GET | `/api/info` | Project and team information | 200 |
+| GET | `/api/info` | Project name, version and team | 200 |
 | GET | `/api/external` | Exchange rates from an external API | 200, 502 |
 | GET | `/api/categories` | All categories | 200, 500 |
-| GET | `/api/items` | All products with category names, sorted by id | 200, 500 |
-| GET | `/api/items/:id` | One product | 200, 400, 404, 500 |
-| POST | `/api/items` | Create a product | 201, 400, 500 |
-| PUT | `/api/items/:id` | Update a product | 200, 400, 404, 500 |
-| DELETE | `/api/items/:id` | Delete a product | 200, 400, 404, 500 |
+| GET | `/api/products` | All products with category names, sorted by id | 200, 500 |
+| GET | `/api/products/:id` | One product | 200, 400, 404, 500 |
+| POST | `/api/products` | Create a product | 201, 400, 500 |
+| PUT | `/api/products/:id` | Update a product | 200, 400, 404, 500 |
+| DELETE | `/api/products/:id` | Delete a product | 200, 400, 404, 500 |
 
 Body for POST and PUT (`stock` is optional, 0 by default):
 
@@ -112,7 +114,7 @@ $env:PORT=3001; $env:EXTERNAL_API_URL='http://localhost:1'; npm start
 ├── .env.example               # Example settings
 ├── postman_collection.json    # API requests with tests
 ├── controllers/
-│   ├── apiController.js       # Categories and items CRUD
+│   ├── apiController.js       # Categories and products CRUD
 │   ├── contactController.js   # Contact form
 │   ├── infoController.js      # /api/info and /api/external
 │   └── pagesController.js     # Pages, search, item, 404
@@ -132,5 +134,5 @@ $env:PORT=3001; $env:EXTERNAL_API_URL='http://localhost:1'; npm start
 | Member | Assignment 1 | Assignment 2 | Assignment 3 |
 |---|---|---|---|
 | [Arlan Narushev](https://github.com/EEw33) | HTTP server | Contact form | `/api/info`, `/api/external`, ER diagram, Postman collection, README |
-| [Isatay Makhambetuly](https://github.com/SaitamaIsCoding) | HTML pages | App setup, logger, home and 404 pages | Items and categories API, validation, JSON 404 |
+| [Isatay Makhambetuly](https://github.com/SaitamaIsCoding) | HTML pages | App setup, logger, home and 404 pages | Products and categories API, validation, JSON 404 |
 | [Emir Bakizhanov](https://github.com/emirbakizhanov-byte) | CSS, README | Search, item and about pages, README | PostgreSQL connection, schema, table creation |

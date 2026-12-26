@@ -1,10 +1,13 @@
+const { version } = require('../package.json');
+
 // EXTERNAL_API_URL can be overridden in .env, for example to demonstrate the 502 answer.
 const EXTERNAL_API_URL = process.env.EXTERNAL_API_URL || 'https://open.er-api.com/v6/latest/USD';
 const TIMEOUT_MS = 5000;
 
 function getInfo(req, res) {
   res.status(200).json({
-    project: 'TechStore',
+    name: 'TechStore',
+    version,
     description: 'Electronics catalog and order system built with Node.js, Express and PostgreSQL',
     group: 'IT-2513',
     team: ['Arlan Narushev', 'Isatay Makhambetuly', 'Emir Bakizhanov'],

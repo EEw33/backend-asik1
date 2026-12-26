@@ -23,12 +23,14 @@ app.use('/', contactRoutes);
 
 app.use(notFound);
 
-// Broken JSON in the request body: answer API clients with a JSON error.
+// Errors before the controllers, such as broken JSON in the body: API clients get JSON, not HTML.
 app.use((err, req, res, next) => {
-  if (req.originalUrl.startsWith('/api') && err.type === 'entity.parse.failed') {
-    return res.status(400).json({ error: 'Invalid JSON' });
-  }
-  next(err);
+  if (!req.originalUrl.startsWith('/api')) return next(err);
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON' });
+
+  const status = err.status || 500;
+  if (status >= 500) console.error(err);
+  res.status(status).json({ error: status < 500 ? 'Bad request' : 'Internal server error' });
 });
 
 initDb()
