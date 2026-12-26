@@ -1,6 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const api = require('../controllers/apiController');
+const { getInfo, getExternal } = require('../controllers/infoController');
+
+router.get('/info', getInfo);
+router.get('/external', getExternal);
 
 router.get('/categories', api.getCategories);
 router.get('/items', api.getItems);
