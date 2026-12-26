@@ -7,6 +7,9 @@ const pool = new Pool({
   ssl: { rejectUnauthorized: false },
 });
 
+// Without this handler the server crashes when the database closes an idle connection.
+pool.on('error', (err) => console.error('Database connection lost:', err.message));
+
 async function initDb() {
   const schemaSql = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
   await pool.query(schemaSql);

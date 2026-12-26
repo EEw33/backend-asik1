@@ -38,23 +38,7 @@ The tables are created on startup from `db/schema.sql`, together with two starti
 
 One category has many products. `products.category_id` is a foreign key to `categories.id`, and a category that still has products cannot be deleted.
 
-```mermaid
-erDiagram
-    categories ||--o{ products : contains
-    categories {
-        int id PK
-        varchar name UK
-        text description
-    }
-    products {
-        int id PK
-        int category_id FK
-        varchar name
-        numeric price
-        int stock
-        timestamp created_at
-    }
-```
+![ER diagram](docs/er-diagram.png)
 
 ## Routes
 
@@ -136,6 +120,7 @@ $env:PORT=3001; $env:EXTERNAL_API_URL='http://localhost:1'; npm start
 ├── db/
 │   ├── index.js               # Connection pool and table creation
 │   └── schema.sql             # Tables and starting categories
+├── docs/er-diagram.png        # ER diagram
 ├── middleware/logger.js       # Logs method and URL
 ├── public/style.css           # Shared styles
 ├── routes/                    # api.js, contact.js, pages.js
@@ -146,6 +131,6 @@ $env:PORT=3001; $env:EXTERNAL_API_URL='http://localhost:1'; npm start
 
 | Member | Assignment 1 | Assignment 2 | Assignment 3 |
 |---|---|---|---|
-| [Arlan Narushev](https://github.com/EEw33) | HTTP server | Contact form | `/api/info`, `/api/external`, Postman collection, README |
+| [Arlan Narushev](https://github.com/EEw33) | HTTP server | Contact form | `/api/info`, `/api/external`, ER diagram, Postman collection, README |
 | [Isatay Makhambetuly](https://github.com/SaitamaIsCoding) | HTML pages | App setup, logger, home and 404 pages | Items and categories API, validation, JSON 404 |
 | [Emir Bakizhanov](https://github.com/emirbakizhanov-byte) | CSS, README | Search, item and about pages, README | PostgreSQL connection, schema, table creation |
