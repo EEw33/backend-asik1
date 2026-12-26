@@ -149,7 +149,3 @@ $env:PORT=3001; $env:EXTERNAL_API_URL='http://localhost:1'; npm start
 | [Arlan Narushev](https://github.com/EEw33) | HTTP server | Contact form | `/api/info`, `/api/external`, Postman collection, README |
 | [Isatay Makhambetuly](https://github.com/SaitamaIsCoding) | HTML pages | App setup, logger, home and 404 pages | Items and categories API, validation, JSON 404 |
 | [Emir Bakizhanov](https://github.com/emirbakizhanov-byte) | CSS, README | Search, item and about pages, README | PostgreSQL connection, schema, table creation |
-
-## Use of AI tools
-
-Claude (Anthropic) was used for Arlan's parts. It wrote code for the Assignment 1 server, the contact form, `/api/info` and `/api/external`, and it prepared and tested the Postman collection and wrote this README.
